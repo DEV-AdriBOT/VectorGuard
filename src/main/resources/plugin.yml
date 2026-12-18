@@ -1,0 +1,31 @@
+name: VectorGuard
+version: ${version}
+main: dev.vectorguard.VectorGuardPlugin
+description: "Server-side combat and movement anti-cheat for Paper"
+api-version: '1.20'
+author: NeonDev
+softdepend: [PlaceholderAPI, floodgate, Geyser-Spigot]
+commands:
+  vectorguard:
+    description: VectorGuard administration command.
+    usage: /<command> <reload|debug|vl|gui|profile|report|history|alerts|exempt|top>
+    aliases: [vg]
+permissions:
+  vectorguard.admin:
+    default: op
+  vectorguard.alert:
+    default: op
+  vectorguard.debug.view:
+    default: op
+  vectorguard.bypass:
+    description: Exempts the player from every check. Per check use vectorguard.bypass.<check-id>
+    default: false
+  vectorguard.strictness.strict:
+    description: Uses the strict strictness profile (strictness.profiles.strict)
+    default: false
+  vectorguard.strictness.lenient:
+    description: Uses the lenient strictness profile (strictness.profiles.lenient)
+    default: false
+  vectorguard.report:
+    description: Allows using /vg report to generate threat reports
+    default: true

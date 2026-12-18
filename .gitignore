@@ -1,0 +1,13 @@
+.gradle/
+.gradle-home/
+build/
+run/
+.idea/
+.run/
+.vscode/
+*.iml
+.DS_Store
+*.log
+.env*
+*.pem
+vectorguard-proxy.properties

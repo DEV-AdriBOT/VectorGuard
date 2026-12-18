@@ -1,0 +1,12 @@
+{
+  "id": "vectorguard",
+  "name": "VectorGuard",
+  "version": "${version}",
+  "description": "VectorGuard proxy companion: forwards real client versions to backends running VectorGuard.",
+  "authors": ["NeonDev"],
+  "dependencies": [
+    {"id": "viaversion", "optional": true},
+    {"id": "viabackwards", "optional": true}
+  ],
+  "main": "dev.vectorguard.proxy.velocity.VelocityCompanion"
+}

@@ -1,0 +1,6 @@
+name: VectorGuard
+version: ${version}
+main: dev.vectorguard.proxy.bungee.BungeeCompanion
+author: NeonDev
+description: VectorGuard proxy companion - forwards real client versions to backends running VectorGuard.
+softDepends: [ViaVersion, ViaBackwards]

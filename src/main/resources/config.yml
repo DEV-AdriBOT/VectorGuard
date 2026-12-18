@@ -1,0 +1,722 @@
+# Settings added by newer versions are merged into this file automatically on startup;
+# your values are kept and the previous file is saved as config.yml.<date>.bak.
+config-version: 2
+
+checks:
+  combat:
+    aimbot-v1:
+      enabled: true
+      buffer-threshold: 2.0
+      buffer-decay-per-tick: 0.04
+      vl-per-breach: 1.5
+      vl-decay-per-tick: 0.003
+      thresholds:
+        min-rotation-samples: 5
+        analysis-window-ticks: 10
+        max-attack-distance: 6.0
+        ping-cutoff-ms: 300
+        max-yaw-accel: 30.0
+        snap-yaw-delta: 28.0
+        snap-alignment-error: 1.8
+        smooth-stddev-max: 0.8
+        smooth-mean-min: 4.0
+        precision-sample-size: 16
+        precision-median-max: 0.9
+        precision-p90-max: 1.5
+        rapid-switch-window-ticks: 12
+        rapid-switch-threshold: 3
+    triggerbot:
+      enabled: true
+      buffer-threshold: 2.0
+      buffer-decay-per-tick: 0.04
+      vl-per-breach: 1.5
+      vl-decay-per-tick: 0.003
+      thresholds:
+        ray-distance: 6.0
+        alignment-error-max: 2.0
+        reaction-ticks-max: 1
+        repeated-reaction-threshold: 3
+        reaction-sample-size: 6
+        min-cps-for-amplifier: 9
+    autototem:
+      enabled: true
+      buffer-threshold: 2.0
+      buffer-decay-per-tick: 0.04
+      vl-per-breach: 1.5
+      vl-decay-per-tick: 0.003
+      thresholds:
+        lethal-window-ms: 550
+        pop-window-ms: 500
+        min-human-swap-ms: 100
+        repeated-suspicious-threshold: 3
+        min-clicks-after-lethal: 2
+    reach:
+      enabled: true
+      buffer-threshold: 2.0
+      buffer-decay-per-tick: 0.04
+      vl-per-breach: 1.5
+      vl-decay-per-tick: 0.003
+      thresholds:
+        base-reach: 3.05
+        hard-cap: 3.65
+        walls-reach: 2.95
+        sprint-bonus: 0.15
+        ping-leniency-per-100ms: 0.08
+        moving-target-bonus: 0.08
+        ping-cutoff-ms: 300
+    velocity:
+      enabled: true
+      buffer-threshold: 2.0
+      buffer-decay-per-tick: 0.04
+      vl-per-breach: 1.5
+      vl-decay-per-tick: 0.003
+      thresholds:
+        session-min-ticks: 60
+        # Flag when travel is below this fraction of the least travel vanilla physics allows
+        min-expected-ratio: 0.15
+        # Knockback weaker than this is not verified
+        min-knockback-magnitude: 0.1
+        # An axis is only judged when the expected travel along it is at least this (blocks)
+        min-expected-displacement: 0.1
+        # Strongest input a player can push against knockback with per tick (0.13 sprint, ~0.18 with Speed II)
+        max-opposing-accel: 0.2
+        # Client ticks measured after the client acknowledges the knockback
+        measure-ticks: 6
+        # Drop the knockback if the client has not acknowledged and moved within this many ticks
+        ack-timeout-ticks: 40
+        ping-cutoff-ms: 400
+    criticals:
+      enabled: true
+      buffer-threshold: 2.0
+      buffer-decay-per-tick: 0.04
+      vl-per-breach: 1.5
+      vl-decay-per-tick: 0.003
+      thresholds:
+        session-min-ticks: 60
+        min-hits-for-analysis: 8
+        suspicious-crit-rate: 0.75
+        extreme-crit-rate: 0.95
+        ground-flip-window-ticks: 3
+        ping-cutoff-ms: 300
+    autoclicker:
+      enabled: true
+      buffer-threshold: 2.0
+      buffer-decay-per-tick: 0.04
+      vl-per-breach: 1.5
+      vl-decay-per-tick: 0.003
+      thresholds:
+        session-min-ticks: 60
+        min-clicks-for-analysis: 10
+        suspicious-stddev-ms: 8.0
+        robotic-stddev-ms: 3.0
+        max-legit-cps: 18.0
+        extreme-cps: 22.0
+        ping-cutoff-ms: 300
+    killaura:
+      enabled: true
+      buffer-threshold: 2.0
+      buffer-decay-per-tick: 0.04
+      vl-per-breach: 1.5
+      vl-decay-per-tick: 0.003
+      thresholds:
+        session-min-ticks: 60
+        max-angle-mismatch: 45.0
+        multi-entity-window-ticks: 20
+        multi-entity-threshold: 3
+        ping-cutoff-ms: 300
+    sprint:
+      enabled: true
+      buffer-threshold: 2.0
+      buffer-decay-per-tick: 0.04
+      vl-per-breach: 1.5
+      vl-decay-per-tick: 0.003
+      thresholds:
+        session-min-ticks: 60
+        # Backwards sprint: only ground ticks, judged from the client's own positions
+        backwards-angle-min: 110.0
+        backwards-min-speed: 0.15
+        # Consecutive ground ticks moving backwards before a flag (momentum after a turn fades in 2-3)
+        backwards-ticks-required: 5
+        # Not judged this long after taking damage (knockback)
+        damage-exempt-ms: 1500
+        # KeepSprint and unsprint-attack-sprint signals; off by default since vanilla sprint resets
+        # and W-tapping produce the same patterns
+        keep-sprint-enabled: false
+        keep-sprint-hits-threshold: 5
+        toggle-pattern-enabled: false
+        sprint-toggle-attack-window-ticks: 3
+        sprint-toggle-threshold: 3
+        ping-cutoff-ms: 300
+
+    # ---- Mace PvP Checks ----
+    # These checks target exploits specific to the Mace weapon (1.21+).
+    # They are automatically skipped on server versions that don't have the Mace.
+
+    mace-spoof:
+      enabled: true
+      buffer-threshold: 2.0
+      buffer-decay-per-tick: 0.04
+      vl-per-breach: 2.0
+      vl-decay-per-tick: 0.003
+      thresholds:
+        # Minimum session time before checking (ticks)
+        session-min-ticks: 60
+        # Skip check for high-ping players
+        ping-cutoff-ms: 300
+        # Minimum fall distance on a Mace hit to trigger validation
+        min-fall-distance: 1.5
+        # Maximum legitimate Y change per tick (~3.92 is vanilla terminal velocity)
+        max-legit-y-delta-per-tick: 4.0
+        # Tick window to detect round-trip Y pattern (up then back down)
+        round-trip-window-ticks: 4
+        # Minimum Y delta for a round-trip to be suspicious
+        round-trip-min-y-delta: 3.0
+        # Minimum air ticks required to validate a legitimate fall
+        min-air-ticks-for-fall: 3
+        # Minimum fall distance to check for phantom falls
+        phantom-fall-min-distance: 5.0
+
+    mace-nofall:
+      enabled: true
+      buffer-threshold: 2.0
+      buffer-decay-per-tick: 0.04
+      vl-per-breach: 1.5
+      vl-decay-per-tick: 0.003
+      thresholds:
+        session-min-ticks: 60
+        ping-cutoff-ms: 300
+        # Minimum fall distance for a Mace attack to count as "fall-bonus"
+        min-fall-distance: 3.0
+        # Ticks after Mace attack to check for landing fall damage
+        landing-window-ticks: 15
+        # Minimum Mace fall-bonus attacks before analyzing ratios
+        min-fall-attacks-for-analysis: 3
+        # Ratio of no-fall-damage events to flag (0.0-1.0)
+        suspicious-nofall-ratio: 0.80
+        # Window to check onGround spoofing while falling
+        ground-spoof-window-ticks: 6
+        # Minimum total Y drop with onGround=true to flag
+        ground-spoof-min-y-drop: 1.5
+
+    mace-swap:
+      enabled: true
+      buffer-threshold: 2.0
+      buffer-decay-per-tick: 0.04
+      vl-per-breach: 1.5
+      vl-decay-per-tick: 0.003
+      thresholds:
+        session-min-ticks: 60
+        ping-cutoff-ms: 300
+        # Minimum fall distance for checking swap patterns
+        min-fall-distance: 1.5
+        # Ticks before attack to detect pre-swap (how recently they swapped)
+        pre-swap-window-ticks: 3
+        # Ticks after attack to detect post-swap (swap away from Mace)
+        post-swap-window-ticks: 5
+        # Minimum swap-attack patterns before analyzing ratios
+        min-patterns-for-analysis: 4
+        # Ratio of swap-attack patterns to flag (0.0-1.0)
+        suspicious-pattern-ratio: 0.80
+
+    # ---- Crystal PvP Check ----
+    # Detects automated CrystalAura (rapid place→break cycles, fast-break, inhuman APS).
+    crystal-aura:
+      enabled: true
+      buffer-threshold: 2.0
+      buffer-decay-per-tick: 0.04
+      vl-per-breach: 1.5
+      vl-decay-per-tick: 0.003
+      thresholds:
+        session-min-ticks: 60
+        ping-cutoff-ms: 400
+        # Tick window to analyze crystal activity (100 ticks = 5 seconds)
+        analysis-window-ticks: 100
+        # Crystal attacks/second thresholds (human max ~10-12 CPS)
+        max-crystal-attacks-per-second: 12.0
+        extreme-crystal-attacks-per-second: 18.0
+        # Minimum rapid own-crystal pairs required alongside a high attack rate
+        max-place-break-pairs-per-window: 8
+        # Max tick gap between place and break to count as a pair
+        place-break-max-gap-ticks: 3
+        # Fraction of crystal attacks that rapidly broke a crystal placed by the attacker
+        fast-break-ratio-threshold: 0.50
+        # Minimum crystal attacks before analyzing patterns
+        min-crystal-breaks-for-analysis: 6
+
+    # Experimental: regular, rapid confirmed detonations. Alerts only.
+    anchor-aura:
+      enabled: false
+      buffer-threshold: 1.0
+      buffer-decay-per-tick: 0.02
+      vl-per-breach: 1.0
+      vl-decay-per-tick: 0.003
+      thresholds:
+        sample-size: 8
+        max-gap-ticks: 6
+        max-spread-ticks: 1
+        ping-cutoff-ms: 150
+
+    bed-aura:
+      enabled: false
+      buffer-threshold: 1.0
+      buffer-decay-per-tick: 0.02
+      vl-per-breach: 1.0
+      vl-decay-per-tick: 0.003
+      thresholds:
+        sample-size: 8
+        max-gap-ticks: 8
+        max-spread-ticks: 1
+        ping-cutoff-ms: 150
+
+    # ---- Bow Manipulation Check ----
+    # Detects BowSpam (rapid minimum-charge shots) and BowAimbot (inhuman accuracy).
+    bow-manipulation:
+      enabled: true
+      buffer-threshold: 2.0
+      buffer-decay-per-tick: 0.04
+      vl-per-breach: 1.5
+      vl-decay-per-tick: 0.003
+      thresholds:
+        session-min-ticks: 60
+        ping-cutoff-ms: 400
+        # Minimum bow shots before analyzing patterns
+        min-shots-for-analysis: 6
+        # Charge time analysis (BowSpam fires at minimum 3-5 tick charge)
+        min-charge-stddev-for-spam: 0.8
+        max-mean-charge-for-spam: 6.0
+        # Fire rate thresholds (shots per 5-second window)
+        spam-window-ticks: 100
+        max-shots-per-window: 8
+        extreme-shots-per-window: 14
+        # Hit rate analysis (BowAimbot)
+        suspicious-hit-rate: 0.75
+        extreme-hit-rate: 0.90
+        min-shots-for-hit-rate-analysis: 10
+        # Only check accuracy for shots beyond this distance
+        min-distance-for-accuracy: 15.0
+
+    # ---- Inventory Cleaner Check ----
+    # Detects inhuman inventory manipulation (AutoTotem deep-inv, ChestStealer, SilentSwap).
+    inventory-cleaner:
+      enabled: true
+      buffer-threshold: 2.5
+      buffer-decay-per-tick: 0.04
+      vl-per-breach: 1.5
+      vl-decay-per-tick: 0.003
+      thresholds:
+        session-min-ticks: 60
+        ping-cutoff-ms: 400
+        # Sustained click rate thresholds (clicks/second)
+        suspicious-click-rate: 10.0
+        extreme-click-rate: 18.0
+        click-rate-window-ms: 2000
+        # Combat inventory manipulation
+        combat-window-ms: 2000
+        combat-click-threshold: 6
+        # Chest stealer sequential slot detection
+        sequential-slot-threshold: 4
+        sequential-window-ms: 3000
+        # Burst manipulation detection
+        burst-threshold: 8
+        burst-window-ms: 500
+
+    # ---- Auto-Weapon Check ----
+    # Detects automated weapon switching (AutoWeapon, AttributeSwap, SilentSwap).
+    auto-weapon:
+      enabled: true
+      buffer-threshold: 2.0
+      buffer-decay-per-tick: 0.04
+      vl-per-breach: 1.5
+      vl-decay-per-tick: 0.003
+      thresholds:
+        session-min-ticks: 100
+        ping-cutoff-ms: 300
+        # Tick window before attack to detect slot change
+        pre-swap-window-ticks: 2
+        # Tick window after attack to detect swap-back
+        post-swap-window-ticks: 5
+        # Minimum attacks before analyzing patterns
+        min-attacks-for-analysis: 12
+        # Ratio of attacks preceded by a slot change
+        suspicious-pre-swap-ratio: 0.65
+        extreme-pre-swap-ratio: 0.85
+        # Ratio of attacks with A→B→A swap-back pattern
+        suspicious-swap-back-ratio: 0.50
+        # Run analysis every N attacks
+        analysis-interval-attacks: 5
+
+    # ---- Hitbox Expand Check ----
+    # Detects expanded entity hitboxes (Hitboxes module).
+    hitbox-expand:
+      enabled: true
+      buffer-threshold: 2.0
+      buffer-decay-per-tick: 0.04
+      vl-per-breach: 1.5
+      vl-decay-per-tick: 0.003
+      thresholds:
+        session-min-ticks: 100
+        ping-cutoff-ms: 300
+        # Maximum attack distance to analyze (beyond this, ReachCheck handles it)
+        max-attack-distance: 5.0
+        # Lateral offset threshold to count as "edge hit" (blocks from BB edge)
+        edge-hit-threshold: 0.38
+        # Ratio of hits at edges to flag
+        suspicious-edge-rate: 0.60
+        extreme-edge-rate: 0.80
+        # Minimum hits before analyzing
+        min-hits-for-analysis: 12
+        # Run analysis every N hits
+        analysis-interval: 4
+
+    # ---- Auto-Armor Check ----
+    # Detects automated armor equipping and anti-break patterns.
+    auto-armor:
+      enabled: true
+      buffer-threshold: 2.0
+      buffer-decay-per-tick: 0.04
+      vl-per-breach: 1.5
+      vl-decay-per-tick: 0.003
+      thresholds:
+        session-min-ticks: 60
+        ping-cutoff-ms: 300
+        # Consider player "in combat" if damaged within this window
+        combat-window-ms: 2000
+        # Armor swap frequency thresholds
+        armor-swap-window-ms: 5000
+        suspicious-armor-swaps: 3
+        extreme-armor-swaps: 6
+        # Anti-break: flag armor removal at or below this durability
+        anti-break-durability: 11
+        # How many anti-break events before flagging
+        anti-break-pattern-threshold: 2
+
+  # Movement checks run on the prediction engine (see movement-engine below). Clients older than
+  # 1.21 (joining through ViaVersion) move with different physics and are not judged.
+  movement:
+    # ---- Prediction Check ----
+    # Simulates every input the player could have pressed and flags movement none of them explains:
+    # speed, fly, step, high jump, air strafe, no-slow, omni-sprint, fast-fall, anti-knockback.
+    prediction:
+      enabled: true
+      buffer-threshold: 1.0
+      buffer-decay-per-tick: 0.02
+      vl-per-breach: 1.0
+      vl-decay-per-tick: 0.005
+      thresholds:
+        # Distance (blocks) between the client and the closest legitimate prediction that counts as a
+        # failure. Vanilla clients match to about 1.0E-7; raise this only if you see false flags.
+        offset-threshold: 0.001
+        # Movement this far off (blocks) is set back at once, in the same server tick, before the server
+        # sends the position to anyone else, so other players never see the illegal move (Grim-style).
+        # Regardless of VL. 0 disables.
+        instant-setback-offset: 0.03
+        # Evidence per failed packet is 0.5 + log10(offset / threshold), capped here
+        max-evidence: 4.0
+      # Movement cheats are set back early and often; punishment needs a sustained pattern.
+      punishments:
+        alert-vl: 3.0
+        setback-vl: 1.0
+        punish-vl: 40.0
+        punish-command: "kick %player% Unfair movement detected by VectorGuard."
+
+    # ---- Ground Spoof Check ----
+    # Flags an on-ground flag that contradicts movement the engine verified: NoFall (claims ground in
+    # mid-air) and no-ground spoofing.
+    groundspoof:
+      enabled: true
+      buffer-threshold: 2.0
+      buffer-decay-per-tick: 0.02
+      vl-per-breach: 1.0
+      vl-decay-per-tick: 0.005
+      thresholds:
+        # Evidence when the client claims ground in mid-air (NoFall)
+        claim-ground-evidence: 1.0
+        # Evidence when the client denies ground it is standing on
+        deny-ground-evidence: 0.5
+        # Deal the fall damage a NoFall cheat avoided when the engine sees the fall land
+        apply-fall-damage: true
+      punishments:
+        alert-vl: 3.0
+        setback-vl: 2.0
+        punish-vl: 30.0
+        punish-command: "kick %player% Unfair movement detected by VectorGuard."
+
+  # Block interaction checks.
+  world:
+    # ---- FastBreak Check ----
+    # Blocks broken faster than the player's tool, enchantments and effects allow (speed-mine).
+    fastbreak:
+      enabled: true
+      buffer-threshold: 2.0
+      buffer-decay-per-tick: 0.01
+      vl-per-breach: 1.0
+      vl-decay-per-tick: 0.002
+      thresholds:
+        # Share of the block's break time that must pass (vanilla's own check only asks for 0.7)
+        required-progress: 1.0
+        # Server ticks of jitter credited to the player
+        leniency-ticks: 2
+        ping-cutoff-ms: 400
+
+    # ---- Place Check ----
+    # Impossible placements: beyond reach, against a hidden face, without looking at the block,
+    # against air, fabricated cursor positions, too many in one tick. Catches scaffold and air-place.
+    place:
+      enabled: true
+      buffer-threshold: 2.0
+      buffer-decay-per-tick: 0.02
+      vl-per-breach: 1.0
+      vl-decay-per-tick: 0.003
+      thresholds:
+        # Blocks the eye may be past a face and still click it
+        face-epsilon: 0.03
+        # Blocks beyond the block interaction range still accepted
+        reach-leniency: 0.1
+        # Blocks the look ray may miss the clicked block by
+        ray-leniency: 0.05
+        max-placements-per-tick: 3
+
+  packet:
+    # ---- BadPackets Check ----
+    # Packets a vanilla client never sends: pitch beyond 90, invalid coordinates, attacking yourself,
+    # re-selecting the selected hotbar slot, switching on flight without permission.
+    badpackets:
+      enabled: true
+      buffer-threshold: 1.0
+      buffer-decay-per-tick: 0.01
+      vl-per-breach: 1.0
+      vl-decay-per-tick: 0.002
+      thresholds:
+        duplicate-slot: true
+
+    timer:
+      enabled: true
+      # Timer gains movement, so it is set back like movement cheats
+      setback: true
+      buffer-threshold: 2.0
+      buffer-decay-per-tick: 0.04
+      vl-per-breach: 1.5
+      vl-decay-per-tick: 0.003
+      thresholds:
+        session-min-ticks: 100
+        # Each movement packet earns 50 ms against the wall clock. Flag when the surplus stays
+        # above tolerance-ms for sustain-ms.
+        tolerance-ms: 200
+        sustain-ms: 2000
+        # Deficit a client may bank while idle or slow
+        max-bank-ms: 1000
+        # A single packet gap up to this long is fully credited, so a stall followed by a burst nets zero
+        lag-credit-ms: 3000
+        ping-cutoff-ms: 400
+
+punishments:
+  # Master switches. Off stops that action for every check (flags and history still record everything).
+  alerts-enabled: true
+  setbacks-enabled: true
+  punish-enabled: true
+  alert-vl: 2.5
+  setback-vl: 6.0
+  punish-vl: 12.0
+  alert-cooldown-ms: 1500
+  setback-cooldown-ms: 800
+  punish-cooldown-ms: 30000
+  # One command, or a list of commands run in order. Placeholders: %player% %check% %vl%
+  punish-command: "kick %player% Unfair combat behavior detected by VectorGuard."
+  # Per check, three switches turn actions off without touching VLs:
+  #   alert-only: true   -> only alerts, never setbacks or punishments
+  #   setback: false     -> never teleported back (on by default for movement checks only)
+  #   punish: false      -> the punish command never runs for this check
+  # Any check can override these keys in its own section; keys it leaves out use the values above:
+  #   checks:
+  #     combat:
+  #       reach:
+  #         punishments:
+  #           punish-vl: 20.0
+  #           punish-command:
+  #             - "kick %player% Reach (%vl%)"
+  #             - "say %player% was removed by %check%"
+
+# Prevention: cheated actions are stopped as the server handles them, not only punished afterwards.
+# Movement is prevented with setbacks (see checks.movement.prediction).
+prevention:
+  enabled: true
+  combat:
+    # Per hit, cancelled when impossible right now:
+    # beyond reach (compensated for ping and the victim's movement on the attacker's screen)
+    reach: true
+    reach-leniency: 0.3
+    # through solid blocks from every compensated position
+    through-walls: true
+    # target more than this many degrees away from where the attacker looks (KillAura hitting around)
+    out-of-view: true
+    max-attack-angle: 90.0
+    # a second entity hit in the same client tick (multi-aura)
+    multi-target: true
+    # a critical hit while the movement engine knows the attacker is not falling (damage reduced to normal)
+    fake-criticals: true
+    # mace smash damage from a fall the engine did not see
+    fake-mace-falls: true
+    # Mitigation: while one of these checks flagged the attacker within window-ms at or above prevent-vl,
+    # hits are cancelled (or scaled by damage-multiplier when it is above 0)
+    checks: [killaura, aimbot-v1, triggerbot, autoclicker, reach, hitbox-expand, criticals, mace-spoof, mace-swap, auto-weapon]
+    prevent-vl: 1.0
+    window-ms: 3000
+    damage-multiplier: 0.0
+  world:
+    # Break cancelled when it comes before the block's break time (the block stays)
+    fast-break: true
+    # Placements too far, against a face pointing away or against air are cancelled
+    invalid-placements: true
+    # Placements made without looking at the block (scaffold) are taken back and the item returned
+    undo-unseen-placements: true
+    # While Place flagged within window-ms at or above prevent-vl, all placements are cancelled
+    prevent-vl: 1.0
+    window-ms: 3000
+  inventory:
+    # Inventory clicks and hand swaps are blocked while one of these checks flagged recently
+    checks: [inventory-cleaner, auto-armor, autototem]
+    prevent-vl: 1.0
+    window-ms: 3000
+  bow:
+    # Bow shots are blocked while BowManipulation flagged recently
+    prevent-vl: 1.0
+  crystals:
+    # End crystal attacks are blocked while CrystalAura flagged recently
+    prevent-vl: 1.0
+
+# Strictness per group. A player uses the first profile below whose permission they have
+# (vectorguard.strictness.<name>, e.g. /lp group minehut permission set vectorguard.strictness.strict true);
+# everyone else uses the defaults (all multipliers 1.0).
+strictness:
+  profiles:
+    strict:
+      # Evidence added per flag (above 1 = VL rises faster)
+      evidence-multiplier: 1.5
+      # Alert, setback and punish VLs (below 1 = acts sooner)
+      vl-threshold-multiplier: 0.75
+      # Movement prediction offset threshold (below 1 = less tolerance)
+      movement-threshold-multiplier: 0.5
+    lenient:
+      evidence-multiplier: 0.75
+      vl-threshold-multiplier: 1.5
+      movement-threshold-multiplier: 2.0
+
+# Where checks run. Any check can override either key in its own section, e.g.
+#   checks.combat.reach.worlds: { mode: include, list: [pvp_arena] }
+worlds:
+  # exclude: skip the listed worlds. include: check only the listed worlds.
+  mode: exclude
+  list: []
+# Gamemodes in which checks run (empty list = all)
+gamemodes:
+  - SURVIVAL
+  - ADVENTURE
+
+# Short exemptions so checks never judge moments the player could not control.
+exemptions:
+  # Skip all VectorGuard checks and prevention for Bedrock sessions confirmed by Floodgate
+  # or Geyser on this backend. With a proxy, forward Floodgate data to backend Floodgate.
+  bedrock-bypass: true
+  # Honor vectorguard.bypass (all checks) and vectorguard.bypass.<check-id> (one check).
+  # Both default to false, even for ops.
+  bypass-permission: true
+  # Milliseconds during which all checks are skipped after each event (0 disables)
+  join-ms: 3000
+  # Ender pearl and chorus fruit teleports are not exempted
+  teleport-ms: 1000
+  respawn-ms: 2000
+  world-change-ms: 2000
+  gamemode-change-ms: 1000
+  # Below this average TPS (last 5 seconds), checks that measure time with server ticks pause (Timer,
+  # FastBreak, combat timing). Movement, packet and placement checks and prevention keep running. 0 disables.
+  min-tps: 17.0
+  # A server tick longer than this resets Timer and Velocity tracking for everyone
+  lag-spike-ms: 250
+
+# The movement prediction engine behind the movement checks. It re-runs the client's movement
+# physics on the server for every movement packet, compensating for ping (knockback, effects,
+# attributes and teleports count only once the client has acknowledged them).
+movement-engine:
+  enabled: true
+  # Packets that are tracked but not judged after the engine loses sync (teleport, leaving water,
+  # dismounting...), while it re-learns the player's velocity
+  grace-ticks: 3
+
+# Behind Velocity or BungeeCord with ViaVersion/ViaBackwards on the proxy, every client looks like the
+# server's own version here, so the movement engine cannot tell a translated 1.20 or 1.8 client from a
+# native one. Install this same jar on the proxy too: it writes vectorguard-proxy.properties with a
+# random secret and reports each player's real version to the backend, signed with that secret.
+proxy:
+  # Trust only versions reported by the proxy companion. Movement is not judged until the report arrives.
+  companion: false
+  # The secret from vectorguard-proxy.properties on the proxy (plugins/vectorguard/ on Velocity,
+  # plugins/VectorGuard/ on BungeeCord). The same value goes on every backend.
+  secret: ""
+
+# Connection stability. A small vanilla ping is sent to each player every probe interval;
+# ping-sensitive checks skip evaluation while the round trips are unstable, in addition to
+# their own ping-cutoff-ms. Velocity knockback acknowledgements also count as samples.
+latency:
+  enabled: true
+  probe-interval-ticks: 20
+  # Smoothed change between consecutive round trips above which the connection is unstable
+  max-jitter-ms: 50
+  # A round trip this much slower than the previous one starts the hold period
+  spike-ms: 150
+  # A ping unanswered for this long means the connection (or client) is stalled
+  stall-ms: 1500
+  # How long the connection stays marked unstable after a spike or stall
+  unstable-hold-ms: 3000
+
+# Console output. Every flag is still written to the history either way.
+logging:
+  # Print every flag, including those below the alert threshold (noisy)
+  console-all-flags: false
+  # Print flags once the player's VL for that check reaches its alert-vl
+  console-alert-flags: true
+  # Print the alert message itself
+  console-alerts: true
+
+# Every flag is stored in plugins/VectorGuard/history/<uuid>.jsonl (one JSON object per line),
+# written in the background. View with /vg history <player> [page|#entry].
+history:
+  enabled: true
+  # Entries older than this are removed at startup and once a day (0 keeps everything)
+  retention-days: 30
+  page-size: 10
+  # Ticks of rotation deltas and positions stored with each flag (max 60 = 3 s, 0 = none).
+  # Shown by /vg history <player> #<entry>.
+  snapshot-ticks: 60
+
+notifications:
+  # Discord webhook for alert notifications
+  discord:
+    enabled: false
+    webhook-url: ""
+    # Minimum VL to trigger Discord notification
+    min-vl: 5.0
+    # Include player info (UUID, ping, etc.)
+    include-player-info: true
+    # Cooldown between Discord messages for the same player (ms)
+    cooldown-ms: 10000
+  # In-game admin notification settings
+  admin:
+    # Play sound to online admins on alert
+    sound-enabled: true
+    sound-name: "BLOCK_NOTE_BLOCK_PLING"
+    sound-volume: 0.8
+    sound-pitch: 1.5
+    # Clickable action buttons in chat (teleport/inspect)
+    clickable-actions: true
+    # Show threat score in alerts
+    show-threat-score: true
+
+analysis:
+  max-rotation-history: 160
+  max-attack-history: 80
+  max-inventory-click-history: 120
+  tick-rate-hz: 20
+
+debug:
+  verbose: true
+  enabled-players: []
